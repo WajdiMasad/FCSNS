@@ -861,6 +861,25 @@ body.nav-open {
   color: var(--color-accent);
   text-decoration: underline;
 }
+.footer-bottom {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.footer-bottom p {
+  margin: 0;
+  max-width: none;
+}
+.footer-bottom a {
+  color: var(--color-ink-2);
+  text-decoration: none;
+}
+.footer-bottom a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
 
 /* Philippine Flag Jeepney Cursor */
 @media (hover: hover) and (pointer: fine) {
