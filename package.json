@@ -1,0 +1,12 @@
+{
+  "name": "fcsns-fiesta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FCSNS Philippine Fiesta at Garrison Grounds — dynamic year-separated archive",
+  "scripts": {
+    "sync": "node scripts/sync-gallery.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

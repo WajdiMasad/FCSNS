@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "coast-2026",
+      "year": 2026,
+      "outlet": "The Coast",
+      "kind": "article",
+      "kindLabel": "Article",
+      "title": "From fiesta stage to festival headliner: Filipino talent takes centre stage in Halifax",
+      "summary": "Profiles how the Garrison Grounds fiesta stage serves as a springboard for over 150 local Filipino-Canadian performers, musicians, and small businesses.",
+      "mode": "reader",
+      "embedUrl": "https://www.thecoast.ca/news-opinion/from-fiesta-stage-to-festival-headliner-filipino-talent-takes-centre-stage-in-halifax/",
+      "sourceUrl": "https://www.thecoast.ca/news-opinion/from-fiesta-stage-to-festival-headliner-filipino-talent-takes-centre-stage-in-halifax/",
+      "cta": "Read article"
+    },
+    {
+      "id": "coast-2025",
+      "year": 2025,
+      "outlet": "The Coast",
+      "kind": "interview",
+      "kindLabel": "Interview",
+      "title": "Philippine Fiesta Halifax returns with message of unity after Vancouver tragedy",
+      "summary": "Interview with FCSNS president Micah Lacson on resilience, community safety, mental health advocacy, and heritage.",
+      "mode": "reader",
+      "embedUrl": "https://www.thecoast.ca/news-opinion/philippine-fiesta-halifax-returns-with-message-of-unity-after-vancouver-tragedy-34972786/",
+      "sourceUrl": "https://www.thecoast.ca/news-opinion/philippine-fiesta-halifax-returns-with-message-of-unity-after-vancouver-tragedy-34972786/",
+      "cta": "Read interview"
+    },
+    {
+      "id": "cbc-2024",
+      "year": 2024,
+      "outlet": "CBC News Nova Scotia",
+      "kind": "interview",
+      "kindLabel": "Broadcast",
+      "title": "Halifax celebrates Filipino Heritage Month with waterfront fiesta",
+      "summary": "CBC video report on Halifax’s Filipino community gathering at the waterfront to launch Filipino Heritage Month with the annual fiesta.",
+      "mode": "reader",
+      "embedUrl": "https://www.cbc.ca/player/play/video/9.6418722",
+      "sourceUrl": "https://www.cbc.ca/player/play/video/9.6418722",
+      "cta": "View segment"
+    },
+    {
+      "id": "yt-2024",
+      "year": 2024,
+      "outlet": "YouTube Community",
+      "kind": "interview",
+      "kindLabel": "Video Feature",
+      "title": "It’s more fun in the recent Philippine Fiesta 2024 Celebration in Halifax",
+      "summary": "Community recap film showcasing cultural performances and fiesta stalls in Halifax.",
+      "mode": "iframe",
+      "embedUrl": "https://www.youtube.com/embed/L7H-sHnTzU8",
+      "sourceUrl": "https://www.youtube.com/watch?v=L7H-sHnTzU8",
+      "cta": "Watch here"
+    },
+    {
+      "id": "cbc-2023",
+      "year": 2023,
+      "outlet": "CBC News Nova Scotia",
+      "kind": "article",
+      "kindLabel": "Article",
+      "title": "Fiesta brings colourful closure to month-long celebration of Filipino culture",
+      "summary": "Photo report on over 3,000 attendees at Garrison Grounds closing Philippine Heritage Month with Sinulog and Singkil.",
+      "mode": "reader",
+      "embedUrl": "https://www.cbc.ca/news/canada/nova-scotia/filipino-fiesta-celebration-heritage-culture-1.6888093",
+      "sourceUrl": "https://www.cbc.ca/news/canada/nova-scotia/filipino-fiesta-celebration-heritage-culture-1.6888093",
+      "cta": "Read article"
+    },
+    {
+      "id": "global-2023",
+      "year": 2023,
+      "outlet": "Global News Morning Halifax",
+      "kind": "interview",
+      "kindLabel": "Broadcast",
+      "title": "Filipino Cultural Society will host Philippine Fiesta",
+      "summary": "Live morning television interview with FCSNS president Micah Lacson previewing the 2023 Garrison Grounds celebration.",
+      "mode": "reader",
+      "embedUrl": "https://globalnews.ca/video/embed/9777703/",
+      "sourceUrl": "https://globalnews.ca/video/9777703/filipino-cultural-society-will-host-philippine-fiesta",
+      "cta": "View segment"
+    }
+  ]
+}
