@@ -340,6 +340,14 @@ body.nav-open {
   padding-block: var(--section-gap-s);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
+.section-gallery--page {
+  padding-top: calc(var(--space-3xl) + var(--space-xl));
+  border-top: 0;
+}
+.section-gallery--page .section-head h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  line-height: 0.98;
+}
 
 .section-head {
   display: grid;

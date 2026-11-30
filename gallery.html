@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiesta Photo Archive: FCSNS Philippine Fiesta Halifax</title>
+  <meta name="description" content="Browse photos and highlight films by year from the annual Philippine Fiesta at Halifax Garrison Grounds (2022–2026).">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=switzer@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/page.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="container site-nav__inner">
+      <a class="wordmark" href="./index.html" aria-label="FCSNS Philippine Fiesta home">
+        <img class="wordmark__logo" src="./logo.png" width="1328" height="391" alt="Philippine Fiesta Halifax">
+        <span class="wordmark__sub">Filipino Cultural Society of Nova Scotia</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a href="./index.html#editions">Editions</a></li>
+          <li><a href="./gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="./little-miss-pf.html">Little Miss PF</a></li>
+          <li><a href="./articles.html">Articles &amp; Interviews</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-nav__actions">
+        <a class="btn btn--small site-nav__cta" href="./gallery.html#year=2026" data-select-year="2026">2026 Photos</a>
+        <button class="nav-toggle" type="button" id="nav-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a href="./index.html#editions">Editions</a></li>
+          <li><a href="./gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="./little-miss-pf.html">Little Miss PF</a></li>
+          <li><a href="./articles.html">Articles &amp; Interviews</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section-gallery section-gallery--page" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <h1 id="gallery-title">Fiesta photo archive.</h1>
+        </div>
+
+        <div class="year-tabs" id="year-tabs" role="tablist" aria-label="Select fiesta year">
+          <button class="year-tab" type="button" role="tab" aria-selected="true" data-tab-year="2026" id="tab-2026">
+            <span class="year-tab__year">2026</span>
+            <span class="year-tab__count">560</span>
+          </button>
+          <button class="year-tab" type="button" role="tab" aria-selected="false" data-tab-year="2025" id="tab-2025" tabindex="-1">
+            <span class="year-tab__year">2025</span>
+            <span class="year-tab__count">343</span>
+          </button>
+          <button class="year-tab" type="button" role="tab" aria-selected="false" data-tab-year="2024" id="tab-2024" tabindex="-1">
+            <span class="year-tab__year">2024</span>
+            <span class="year-tab__count">1,028</span>
+          </button>
+          <button class="year-tab" type="button" role="tab" aria-selected="false" data-tab-year="2023" id="tab-2023" tabindex="-1">
+            <span class="year-tab__year">2023</span>
+            <span class="year-tab__count">1,241</span>
+          </button>
+          <button class="year-tab" type="button" role="tab" aria-selected="false" data-tab-year="2022" id="tab-2022" tabindex="-1">
+            <span class="year-tab__year">2022</span>
+            <span class="year-tab__count">215</span>
+          </button>
+        </div>
+
+        <div class="gallery-bar" id="gallery-bar">
+          <div class="gallery-bar__title">
+            <h2 id="active-year-heading">2026 Philippine Fiesta</h2>
+            <p class="gallery-bar__meta" id="active-year-meta">Garrison Grounds, Halifax, 560 photographs</p>
+          </div>
+          <div class="gallery-bar__controls">
+            <div class="album-filters" id="album-filters" role="group" aria-label="Filter by album"></div>
+            <div class="gallery-actions" role="group" aria-label="Gallery display controls">
+              <button class="filter-chip" type="button" id="toggle-layout" aria-pressed="false">Uniform grid</button>
+              <button class="filter-chip" type="button" id="toggle-shuffle" aria-pressed="false">Shuffle</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="gallery-stage" aria-live="polite">
+          <div class="masonry-columns" id="photo-grid">
+            <div class="masonry-col">
+              <figure class="masonry-item">
+                <button class="masonry-item__open" type="button">
+                  <img src="./media-web/2026%20Images/Philippine%20Fiesta%202026%20-%20Ashley%20Cecilia%20Photography-1-001/Philippine%20Fiesta%202026%20-%20Ashley%20Cecilia%20Photography/phfiesta2026day1-33.jpg" width="1400" height="933" alt="2026 Philippine Fiesta attendees smiling on Garrison Grounds" loading="lazy">
+                </button>
+              </figure>
+            </div>
+            <div class="masonry-col">
+              <figure class="masonry-item">
+                <button class="masonry-item__open" type="button">
+                  <img src="./media-web/2025%20Images/PHOTOS-20261127T041519Z-1-001/PHOTOS/NAD%20FILMS/DJI_20250622153321_0034_D.jpg" width="1400" height="790" alt="2025 Philippine Fiesta aerial view on Garrison Grounds" loading="lazy">
+                </button>
+              </figure>
+            </div>
+            <div class="masonry-col">
+              <figure class="masonry-item">
+                <button class="masonry-item__open" type="button">
+                  <img src="./media-web/2024%20Images/PHOTOS-20261127T035801Z-1-001/PHOTOS/WILL_S%20PHOTOS/FIESTA/PART%201/pf-122.jpg" width="933" height="1400" alt="Fiesta host in blue Barong Tagalog" loading="lazy">
+                </button>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="footer-brand__logo" src="./logo.png" width="1328" height="391" alt="Philippine Fiesta Halifax" loading="lazy">
+        <p>Filipino Cultural Society of Nova Scotia. Annual Philippine Fiesta archive at Halifax Garrison Grounds.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Years</h3>
+        <ul>
+          <li><a href="./gallery.html#year=2026" data-select-year="2026">2026 Fiesta</a></li>
+          <li><a href="./gallery.html#year=2025" data-select-year="2025">2025 Fiesta</a></li>
+          <li><a href="./gallery.html#year=2024" data-select-year="2024">2024 Fiesta</a></li>
+          <li><a href="./gallery.html#year=2023" data-select-year="2023">2023 Fiesta</a></li>
+          <li><a href="./gallery.html#year=2022" data-select-year="2022">2022 Fiesta</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Sections</h3>
+        <ul>
+          <li><a href="./index.html#editions">Editions</a></li>
+          <li><a href="./gallery.html">Year gallery</a></li>
+          <li><a href="./little-miss-pf.html">Little Miss PF</a></li>
+          <li><a href="./articles.html">Articles &amp; interviews</a></li>
+          <li><a href="./contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Community</h3>
+        <ul>
+          <li>Halifax, Nova Scotia</li>
+          <li><a href="mailto:philippinefiestahalifax@gmail.com">philippinefiestahalifax@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/philippinefiestahalifax/" target="_blank" rel="noopener noreferrer">Instagram (@philippinefiestahalifax)</a></li>
+          <li><a href="https://www.facebook.com/FilipinoCulturalSocietyOfNovaScotia" target="_blank" rel="noopener noreferrer">Facebook (FCSNS)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Website built by AJ Masad &middot; <a href="mailto:aj@giantpro.com">aj@giantpro.com</a></p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__head">
+      <span class="lightbox__title" id="lightbox-title">Fiesta photo</span>
+      <div class="lightbox__head-actions">
+        <button class="btn btn--small" type="button" id="lightbox-slideshow">Play slideshow</button>
+        <a class="btn btn--small" id="lightbox-original" href="./media-web/2023%20Images/FIESTA-20261127T035315Z-1-001/FIESTA/Philippine%20Fiesta-100.jpg?download=1" download="Philippine Fiesta-100.jpg">Download photo</a>
+        <button class="btn btn--small" type="button" id="lightbox-close">Close</button>
+      </div>
+    </div>
+    <div class="lightbox__stage" id="lightbox-stage">
+      <img id="lightbox-img" src="./media-web/2023%20Images/FIESTA-20261127T035315Z-1-001/FIESTA/Philippine%20Fiesta-100.jpg" alt="Selected Philippine Fiesta photograph">
+    </div>
+    <div class="lightbox__foot">
+      <span id="lightbox-caption"></span>
+      <div class="lightbox__nav">
+        <button class="btn btn--small" type="button" id="lightbox-prev">Previous</button>
+        <button class="btn btn--small" type="button" id="lightbox-next">Next</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

@@ -113,8 +113,8 @@ function renderEditions(years) {
   els.editionsGrid.replaceChildren();
   for (const y of years) {
     const card = document.createElement('a');
-    card.href = '#gallery';
-    card.dataset.selectYear = String(y.year);
+    card.href = els.galleryStage ? `#year=${y.year}` : `./gallery.html#year=${y.year}`;
+    if (els.galleryStage) card.dataset.selectYear = String(y.year);
     const hasPhotos = y.photoCount > 0;
     const vidCount = y.highlightVideos?.length || (y.highlightVideo ? 1 : 0);
     card.className = `edition-card${!hasPhotos ? ' edition-card--pending' : ''}`;
@@ -413,6 +413,7 @@ function renderPendingYear(yearObj, includeHighlight = false) {
 }
 
 function rebuildGalleryStage(preserveCount = false) {
+  if (!els.galleryStage) return;
   const years = state.manifest?.years || [];
   const yearObj = years.find((y) => y.year === state.activeYear) || years[0];
   if (!yearObj) return;
@@ -722,9 +723,11 @@ async function reloadGallery(refresh = false) {
   }
   updateHeroCounts(data.years);
   renderEditions(data.years);
-  rebuildGalleryStage(false);
-  if (/year=20\d{2}/.test(window.location.hash)) {
-    document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+  if (els.galleryStage) {
+    rebuildGalleryStage(false);
+    if (/year=20\d{2}/.test(window.location.hash)) {
+      document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 }
 
@@ -783,7 +786,7 @@ function wireEvents() {
 
   document.addEventListener('click', (e) => {
     const yearTrigger = e.target.closest('[data-select-year]');
-    if (yearTrigger) {
+    if (yearTrigger && els.galleryStage) {
       e.preventDefault();
       selectYear(yearTrigger.dataset.selectYear, true);
       return;
@@ -791,6 +794,14 @@ function wireEvents() {
     const tabTrigger = e.target.closest('[data-tab-year]');
     if (tabTrigger) {
       selectYear(tabTrigger.dataset.tabYear, false);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (!els.galleryStage) return;
+    const match = /year=(20\d{2})/.exec(window.location.hash);
+    if (match) {
+      selectYear(match[1], true);
     }
   });
 
