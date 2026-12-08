@@ -1,0 +1,16 @@
+# Raw 28.66 GB originals & >100 MB raw videos stay local (web copies live in media-web/)
+/2022 images/
+/2023 Images/
+/2024 Images/
+/2025 Images/
+/2026 Images/
+/*.mov
+/*.mp4
+/Littlemisspf Winner.jpg
+
+# Generated local caches, git history, & tooling
+/.git/
+/.thumb-cache/
+/.hallmark/
+.DS_Store
+Thumbs.db
