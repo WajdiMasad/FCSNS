@@ -20,7 +20,7 @@ const YEAR_NOTES = {
   2023: {
     venue: 'Garrison Grounds, Halifax',
     dateLabel: 'June 24, 2023',
-    summary: 'Main stage cultural showcase, traditional dances, and community booths at Garrison Grounds.',
+    summary: 'Flag raising ceremony, main stage cultural showcase, and community booths at Garrison Grounds.',
     preferredCover: 'Philippine Fiesta-1.jpg',
     videoCredits: {
       '2023 Video.mp4': 'Will Film'
