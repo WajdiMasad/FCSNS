@@ -50,7 +50,7 @@ const YEAR_NOTES = {
   2026: {
     venue: 'Garrison Grounds, Halifax',
     dateLabel: 'June 2026',
-    summary: 'Main fiesta coverage by Ashley Cecilia Photography, flag raising ceremony, 2026 highlight film, and after-party recap.',
+    summary: 'Main fiesta coverage by Ashley Cecilia Photography and Jeremy Buehler (Howling Wind Images), flag raising ceremony, 2026 highlight film, and after-party recap.',
     preferredCover: 'phfiesta2026day1-33.jpg',
     videoOrder: ['2026 Video.mp4', '2026 Video.mov', '2026 After Party Video.mp4'],
     videoLabels: {
@@ -138,6 +138,7 @@ function deriveAlbum(relPath) {
   const parts = relPath.split(/[\\/]/).slice(0, -1);
   for (const seg of parts) {
     const clean = seg.trim().toUpperCase();
+    if (clean === 'JEREMY BUEHLER' || clean.includes('HOWLING WIND')) return 'Jeremy Buehler';
     if (clean === 'FLAG RAISING' || clean.startsWith('FLAG RAISING')) return 'Flag Raising';
     if (clean === 'WATERFRONT') return 'Waterfront';
     if (clean === 'NAD FILMS') return 'Aerial Drone';
@@ -152,6 +153,7 @@ function priorityScore(relPath) {
   if (upper.includes('FIESTA') && upper.includes('PART 3')) return 0;
   if (upper.includes('FIESTA') && upper.includes('PART 1')) return 1;
   if (upper.includes('WILL_S PHOTOS')) return 1;
+  if (upper.includes('JEREMY BUEHLER') || upper.includes('HOWLING WIND')) return 2;
   if (upper.includes('FIESTA')) return 2;
   if (upper.includes('FLAG RAISING')) return 3;
   if (upper.includes('WATERFRONT')) return 4;
