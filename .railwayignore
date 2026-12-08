@@ -9,10 +9,11 @@
 /Littlemisspf Winner.jpg
 /2026 Sponsor Logos/
 
-# Generated local caches, git history, & tooling
+# Generated local caches, private invoices, git history, & tooling
 /.deleted-media/
 /.git/
 /.thumb-cache/
 /.hallmark/
+/invoices/
 .DS_Store
 Thumbs.db
