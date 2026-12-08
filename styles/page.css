@@ -1314,14 +1314,16 @@ body.nav-open {
 .sponsors-grid--gold .sponsor-card__stage {
   height: 148px;
 }
-.sponsors-grid--single {
+.sponsors-grid--silver {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--space-md);
 }
-.sponsors-grid--single .sponsor-card {
+.sponsors-grid--silver .sponsor-card {
   width: min(100%, 280px);
 }
-.sponsors-grid--single .sponsor-card__stage {
+.sponsors-grid--silver .sponsor-card__stage {
   height: 136px;
 }
 .sponsor-card {
