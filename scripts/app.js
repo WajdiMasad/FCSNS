@@ -436,6 +436,12 @@ function renderPendingYear(yearObj, includeHighlight = false) {
   els.galleryStage.replaceChildren(...nodes);
 }
 
+function formatGalleryMeta(yearObj, photos) {
+  const credits = [...new Set(photos.map((p) => p.credit || yearObj.photoCredit).filter(Boolean))];
+  const creditPart = credits.length ? `, Photos by ${credits.join(' & ')}` : '';
+  return `${yearObj.venue}${creditPart}, ${fmtNum(photos.length)} photographs`;
+}
+
 function rebuildGalleryStage(preserveCount = false) {
   if (!els.galleryStage) return;
   const years = state.manifest?.years || [];
@@ -467,8 +473,7 @@ function rebuildGalleryStage(preserveCount = false) {
   const targetCount = preserveCount ? Math.max(BATCH_SIZE, state.renderedCount) : BATCH_SIZE;
 
   els.activeHeading.textContent = `${yearObj.year} Philippine Fiesta`;
-  const creditPart = yearObj.photoCredit ? `, Photos by ${yearObj.photoCredit}` : '';
-  els.activeMeta.textContent = `${yearObj.venue}${creditPart}, ${fmtNum(basePhotos.length)} photographs`;
+  els.activeMeta.textContent = formatGalleryMeta(yearObj, basePhotos);
 
   disconnectSentinel();
 
@@ -710,9 +715,13 @@ function openLightbox(index) {
   els.lightboxImg.alt = `${state.activeYear} Philippine Fiesta, ${photo.album}, ${photo.name}`;
   const yearObj = state.manifest?.years?.find((y) => y.year === state.activeYear);
   const photoCredit = photo.credit || yearObj?.photoCredit;
-  els.lightboxTitle.textContent = photoCredit && photo.album !== photoCredit
-    ? `${state.activeYear} Fiesta, ${photo.album} — Photo by ${photoCredit}`
-    : `${state.activeYear} Fiesta, ${photo.album}`;
+  if (photoCredit && photo.album !== photoCredit) {
+    els.lightboxTitle.textContent = `${state.activeYear} Fiesta, ${photo.album} — Photo by ${photoCredit}`;
+  } else if (photoCredit) {
+    els.lightboxTitle.textContent = `${state.activeYear} Fiesta — Photo by ${photoCredit}`;
+  } else {
+    els.lightboxTitle.textContent = `${state.activeYear} Fiesta, ${photo.album}`;
+  }
   els.lightboxCaption.textContent = `${photo.name} (${fmtNum(index + 1)} of ${fmtNum(state.filteredPhotos.length)})`;
   if (els.lightboxOriginal) {
     els.lightboxOriginal.href = `./${photo.src}?download=1`;
@@ -801,7 +810,7 @@ async function curatorDeletePhoto(photo, cardEl = null) {
       if (alb && alb.count > 0) alb.count--;
       const tabCountEl = document.querySelector(`#tab-${yearObj.year} .year-tab__count`);
       if (tabCountEl) tabCountEl.textContent = fmtNum(yearObj.photoCount);
-      if (els.activeMeta) els.activeMeta.textContent = `${yearObj.venue}, ${fmtNum(state.filteredPhotos.length)} photographs`;
+      if (els.activeMeta) els.activeMeta.textContent = formatGalleryMeta(yearObj, state.filteredPhotos);
     }
 
     const domCard = cardEl || [...(state.gridEl?.querySelectorAll('.masonry-item') || [])].find((n) => n.dataset.photoSrc === photo.src);

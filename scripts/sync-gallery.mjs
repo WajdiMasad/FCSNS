@@ -54,6 +54,7 @@ const YEAR_NOTES = {
   2026: {
     venue: 'Garrison Grounds, Halifax',
     dateLabel: 'June 2026',
+    photoCredit: 'Ashley Cecilia Photography & Jeremy Buehler',
     summary: 'Main fiesta coverage by Ashley Cecilia Photography and Jeremy Buehler (Howling Wind Images), flag raising ceremony, 2026 highlight film, and after-party recap.',
     preferredCover: 'phfiesta2026day1-33.jpg',
     videoOrder: ['2026 Video.mp4', '2026 Video.mov', '2026 After Party Video.mp4'],
@@ -165,6 +166,13 @@ function priorityScore(relPath) {
   return 5;
 }
 
+function derivePhotoCredit(year, album, yearCredit) {
+  if (year === 2026) {
+    return album === 'Jeremy Buehler' ? 'Jeremy Buehler' : 'Ashley Cecilia Photography';
+  }
+  return yearCredit || null;
+}
+
 function toWebPath(relFromRoot) {
   return relFromRoot.split(/[\\/]/).map((s) => encodeURIComponent(s)).join('/');
 }
@@ -236,12 +244,14 @@ export function scanGallery(rootDir = ROOT) {
         const relFromRoot = relative(rootDir, abs);
         const { width, height } = readImageDimensions(abs, ext);
         const album = deriveAlbum(relFromYear);
+        const credit = derivePhotoCredit(year, album, YEAR_NOTES[year]?.photoCredit);
         photos.push({
           id: `${year}-${photos.length + 1}`,
           name: ch.name.replace(/\.[^.]+$/, ''),
           fileName: ch.name,
           src: toWebPath(relFromRoot),
           album,
+          ...(credit ? { credit } : {}),
           width,
           height,
           _prio: priorityScore(relFromYear)
