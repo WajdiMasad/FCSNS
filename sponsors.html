@@ -62,6 +62,7 @@
           <p class="lead">Community partners, businesses, and supporters behind Philippine Fiesta Halifax 2026 at Garrison Grounds.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="mailto:philippinefiestahalifax@gmail.com?subject=Philippine%20Fiesta%20Sponsorship%20Inquiry">Become a sponsor</a>
+            <a class="text-link" href="#testimonials">Read testimonials</a>
             <a class="text-link" href="./contact.html">Contact organizers</a>
           </div>
         </div>
@@ -193,6 +194,81 @@
             </div>
           </section>
         </div>
+      </div>
+    </section>
+
+    <section class="section-testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="testimonials-title">Testimonials.</h2>
+          <p class="section-head__lead">Messages from our 2026 Platinum Sponsors on partnering with the Halifax Filipino community.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="0" aria-label="Read full testimonial from GEM Health Care Group">
+              <img src="./assets/testimonials/gem-health-care.jpg" width="1080" height="1350" alt="GEM Health Care Group Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">GEM Health Care Group</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="1" aria-label="Read full testimonial from Coastal Injury Law">
+              <img src="./assets/testimonials/coastal-injury-law.jpg" width="1080" height="1350" alt="Coastal Injury Law Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">Coastal Injury Law</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="2" aria-label="Read full testimonial from Coast Staffing, Recruitment &amp; HR">
+              <img src="./assets/testimonials/coast-staffing.jpg" width="1080" height="1350" alt="Coast Staffing, Recruitment and HR Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">Coast Staffing, Recruitment &amp; HR</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="3" aria-label="Read full testimonial from Shannex">
+              <img src="./assets/testimonials/shannex.jpg" width="1080" height="1350" alt="Shannex Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">Shannex</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="4" aria-label="Read full testimonial from Giant Promotions &amp; Events">
+              <img src="./assets/testimonials/giant-promotions.jpg" width="1080" height="1350" alt="Giant Promotions and Events Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">Giant Promotions &amp; Events</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="5" aria-label="Read full testimonial from Ashley Cecilia Photography">
+              <img src="./assets/testimonials/ashley-cecilia.jpg" width="1080" height="1350" alt="Ashley Cecilia Photography Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">Ashley Cecilia Photography</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card">
+            <button class="testimonial-card__btn" type="button" data-testimonial-open="6" aria-label="Read full testimonial from Shoreham Development">
+              <img src="./assets/testimonials/shoreham-development.jpg" width="1080" height="1350" alt="Shoreham Development Platinum Sponsor testimonial for Philippine Fiesta Halifax 2026" loading="lazy">
+            </button>
+            <figcaption class="testimonial-card__foot">
+              <span class="testimonial-card__name">Shoreham Development</span>
+              <span class="testimonial-card__action">Read card</span>
+            </figcaption>
+          </figure>
+        </div>
 
         <div class="contact-venue-note">
           <span>Interested in sponsoring future editions? Email <a class="text-link" href="mailto:philippinefiestahalifax@gmail.com">philippinefiestahalifax@gmail.com</a></span>
@@ -244,9 +320,26 @@
     </div>
   </footer>
 
-  <script type="module">
-    import { initSiteNav } from './scripts/nav.js';
-    initSiteNav();
-  </script>
+  <dialog class="lightbox" id="sponsor-lightbox" aria-labelledby="sponsor-lb-title">
+    <div class="lightbox__head">
+      <span class="lightbox__title" id="sponsor-lb-title">Sponsor Testimonial</span>
+      <div class="lightbox__head-actions">
+        <button class="btn btn--small" type="button" id="sponsor-lb-close">Close</button>
+      </div>
+    </div>
+    <div class="lightbox__stage" id="sponsor-lb-stage">
+      <img id="sponsor-lb-img" src="./assets/testimonials/gem-health-care.jpg" width="1080" height="1350" alt="Selected sponsor testimonial card">
+    </div>
+    <div class="lightbox__foot">
+      <span id="sponsor-lb-caption"></span>
+      <div class="lightbox__nav">
+        <span class="lmpf-lb-count" id="sponsor-lb-count">1 / 7</span>
+        <button class="btn btn--small" type="button" id="sponsor-lb-prev">Previous</button>
+        <button class="btn btn--small" type="button" id="sponsor-lb-next">Next</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./scripts/sponsors.js"></script>
 </body>
 </html>
