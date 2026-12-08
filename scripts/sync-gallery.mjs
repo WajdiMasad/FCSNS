@@ -11,7 +11,8 @@ const SKIP_EXTS = new Set(['.crdownload', '.tmp', '.part']);
 const YEAR_NOTES = {
   2022: {
     venue: 'Garrison Grounds, Halifax',
-    summary: 'Sinulog street parade, Sto. Niño procession, and community vendor booths on Citadel hill.',
+    photoCredit: 'Will Film',
+    summary: 'Photography by Will Film. Sinulog street parade, Sto. Niño procession, and community vendor booths on Citadel hill.',
     preferredCover: 'DSC01145.jpg',
     videoCredits: {
       '2022 Video.mp4': 'Will Film'
@@ -20,7 +21,8 @@ const YEAR_NOTES = {
   2023: {
     venue: 'Garrison Grounds, Halifax',
     dateLabel: 'June 24, 2023',
-    summary: 'Flag raising ceremony, main stage cultural showcase, and community booths at Garrison Grounds.',
+    photoCredit: 'Will Film',
+    summary: 'Photography by Will Film. Flag raising ceremony, main stage cultural showcase, and community booths at Garrison Grounds.',
     preferredCover: 'Philippine Fiesta-1.jpg',
     videoCredits: {
       '2023 Video.mp4': 'Will Film'
@@ -28,7 +30,8 @@ const YEAR_NOTES = {
   },
   2024: {
     venue: 'Garrison Grounds, Halifax',
-    summary: 'Santacruzan procession, main stage music, traditional dance, and food tents on Citadel hill.',
+    photoCredit: 'Will Film',
+    summary: 'Photography by Will Film. Santacruzan procession, main stage music, traditional dance, and food tents on Citadel hill.',
     preferredCover: 'pf-12.jpg',
     videoCredits: {
       '2024 Video.mov': 'NAD Films',
@@ -38,7 +41,8 @@ const YEAR_NOTES = {
   2025: {
     venue: 'Garrison Grounds, Halifax',
     dateLabel: 'June 22, 2025',
-    summary: 'Aerial drone coverage, main stage performances, and community gathering at Garrison Grounds.',
+    photoCredit: 'Will Film',
+    summary: 'Photography by Will Film with aerial drone coverage, main stage performances, and community gathering at Garrison Grounds.',
     preferredCover: '_NAD7787.jpg',
     videoOrder: ['2025 Video #2.mp4', '2025 Video #2.mov', '2025 Video.mp4'],
     videoCredits: {
@@ -309,6 +313,7 @@ export function scanGallery(rootDir = ROOT) {
       folder,
       status,
       venue: meta.venue,
+      ...(meta.photoCredit ? { photoCredit: meta.photoCredit } : {}),
       dateLabel: meta.dateLabel || `Summer ${year}`,
       summary: photos.length > 0
         ? meta.summary

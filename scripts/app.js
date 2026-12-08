@@ -467,7 +467,8 @@ function rebuildGalleryStage(preserveCount = false) {
   const targetCount = preserveCount ? Math.max(BATCH_SIZE, state.renderedCount) : BATCH_SIZE;
 
   els.activeHeading.textContent = `${yearObj.year} Philippine Fiesta`;
-  els.activeMeta.textContent = `${yearObj.venue}, ${fmtNum(basePhotos.length)} photographs`;
+  const creditPart = yearObj.photoCredit ? `, Photos by ${yearObj.photoCredit}` : '';
+  els.activeMeta.textContent = `${yearObj.venue}${creditPart}, ${fmtNum(basePhotos.length)} photographs`;
 
   disconnectSentinel();
 
@@ -707,7 +708,11 @@ function openLightbox(index) {
   state.lightboxIndex = index;
   els.lightboxImg.src = `./${photo.src}`;
   els.lightboxImg.alt = `${state.activeYear} Philippine Fiesta, ${photo.album}, ${photo.name}`;
-  els.lightboxTitle.textContent = `${state.activeYear} Fiesta, ${photo.album}`;
+  const yearObj = state.manifest?.years?.find((y) => y.year === state.activeYear);
+  const photoCredit = photo.credit || yearObj?.photoCredit;
+  els.lightboxTitle.textContent = photoCredit && photo.album !== photoCredit
+    ? `${state.activeYear} Fiesta, ${photo.album} — Photo by ${photoCredit}`
+    : `${state.activeYear} Fiesta, ${photo.album}`;
   els.lightboxCaption.textContent = `${photo.name} (${fmtNum(index + 1)} of ${fmtNum(state.filteredPhotos.length)})`;
   if (els.lightboxOriginal) {
     els.lightboxOriginal.href = `./${photo.src}?download=1`;
