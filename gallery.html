@@ -98,6 +98,16 @@
           </div>
         </div>
 
+        <div class="curator-banner" id="curator-banner" hidden>
+          <div class="curator-banner__copy">
+            <strong>Curator mode</strong>
+            <span id="curator-status">Click Delete on any photo card or press Delete in lightbox. Removed files move safely to .deleted-media/.</span>
+          </div>
+          <div class="curator-banner__actions">
+            <button class="btn btn--small" type="button" id="curator-undo" disabled>Undo last delete</button>
+          </div>
+        </div>
+
         <div id="gallery-stage" aria-live="polite">
           <div class="masonry-columns" id="photo-grid">
             <div class="masonry-col">
@@ -173,6 +183,7 @@
     <div class="lightbox__head">
       <span class="lightbox__title" id="lightbox-title">Fiesta photo</span>
       <div class="lightbox__head-actions">
+        <button class="btn btn--small btn--danger" type="button" id="lightbox-delete" hidden>Delete photo</button>
         <button class="btn btn--small" type="button" id="lightbox-slideshow">Play slideshow</button>
         <a class="btn btn--small" id="lightbox-original" href="./media-web/2023%20Images/FIESTA-20261127T035315Z-1-001/FIESTA/Philippine%20Fiesta-100.jpg?download=1" download="Philippine Fiesta-100.jpg">Download photo</a>
         <button class="btn btn--small" type="button" id="lightbox-close">Close</button>

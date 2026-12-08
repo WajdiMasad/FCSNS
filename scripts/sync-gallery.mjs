@@ -342,10 +342,16 @@ export function scanGallery(rootDir = ROOT) {
   };
 }
 
+export function writeGalleryManifest(rootDir = ROOT) {
+  const manifest = scanGallery(rootDir);
+  const out = join(rootDir, 'data', 'gallery.json');
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  return manifest;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const manifest = scanGallery(ROOT);
-  mkdirSync(dirname(OUT_FILE), { recursive: true });
-  writeFileSync(OUT_FILE, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  const manifest = writeGalleryManifest(ROOT);
   for (const y of manifest.years) {
     const vid = y.highlightVideos?.length ? ` + ${y.highlightVideos.map((v) => v.fileName).join(', ')}` : '';
     console.log(`${y.year} (${y.folder}): ${y.photoCount} photos${vid} [${y.status}]`);

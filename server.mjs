@@ -1,13 +1,16 @@
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
-import { join, extname, resolve, dirname } from 'node:path';
+import { createReadStream, existsSync, mkdirSync, statSync, renameSync, copyFileSync, unlinkSync } from 'node:fs';
+import { join, extname, resolve, dirname, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { scanGallery } from './scripts/sync-gallery.mjs';
+import { scanGallery, writeGalleryManifest } from './scripts/sync-gallery.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
+const WEB_MEDIA_ROOT = resolve(ROOT, 'media-web');
+const DELETED_MEDIA_ROOT = resolve(ROOT, '.deleted-media');
 const THUMB_DIR = join(ROOT, '.thumb-cache');
+const CURATOR_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const PORT = Number(process.env.PORT || 4173);
 
 mkdirSync(THUMB_DIR, { recursive: true });
@@ -124,6 +127,76 @@ async function fetchArticleSummary(id) {
 
 let cachedManifest = null;
 let cachedAt = 0;
+
+function isLocalCuratorRequest(req) {
+  if (process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID) {
+    return false;
+  }
+  const host = String(req.headers.host || '').toLowerCase();
+  if (!host.startsWith('localhost:') && !host.startsWith('127.0.0.1:')) {
+    return false;
+  }
+  const remote = req.socket?.remoteAddress || '';
+  return remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1';
+}
+
+function resolveCuratorPaths(rawSrc) {
+  const clean = String(rawSrc || '').split('?')[0].replace(/^\.?\/+/, '');
+  if (!clean) return null;
+  let segments;
+  try {
+    segments = clean.split('/').map((s) => decodeURIComponent(s));
+  } catch {
+    return null;
+  }
+  if (segments.length < 2 || segments[0] !== 'media-web') return null;
+  if (segments.some((s) => !s || s === '.' || s === '..')) return null;
+
+  const mediaPath = resolve(ROOT, ...segments);
+  const relInMedia = relative(WEB_MEDIA_ROOT, mediaPath);
+  if (!relInMedia || relInMedia.startsWith('..') || isAbsolute(relInMedia)) return null;
+  if (!CURATOR_IMAGE_EXTS.has(extname(mediaPath).toLowerCase())) return null;
+
+  const trashPath = resolve(DELETED_MEDIA_ROOT, relInMedia);
+  const relInTrash = relative(DELETED_MEDIA_ROOT, trashPath);
+  if (!relInTrash || relInTrash.startsWith('..') || isAbsolute(relInTrash)) return null;
+
+  return { mediaPath, trashPath, relInMedia };
+}
+
+function moveFileSafe(srcPath, dstPath) {
+  mkdirSync(dirname(dstPath), { recursive: true });
+  try {
+    renameSync(srcPath, dstPath);
+  } catch {
+    copyFileSync(srcPath, dstPath);
+    unlinkSync(srcPath);
+  }
+}
+
+function readJsonBody(req) {
+  return new Promise((resolveBody, rejectBody) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > 32768) {
+        rejectBody(new Error('Body too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        resolveBody(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'));
+      } catch {
+        rejectBody(new Error('Invalid JSON'));
+      }
+    });
+    req.on('error', rejectBody);
+  });
+}
 
 function getManifest(force = false) {
   const now = Date.now();
@@ -256,6 +329,46 @@ const server = createServer(async (req, res) => {
     const data = getManifest(refresh);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
     res.end(JSON.stringify(data));
+    return;
+  }
+
+  if (pathname === '/api/curator-status') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ enabled: isLocalCuratorRequest(req) }));
+    return;
+  }
+
+  if ((pathname === '/api/curator/delete' || pathname === '/api/curator/restore') && req.method === 'POST') {
+    if (!isLocalCuratorRequest(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: 'Local curator endpoints are only available on localhost.' }));
+      return;
+    }
+    try {
+      const body = await readJsonBody(req);
+      const paths = resolveCuratorPaths(body?.src);
+      if (!paths) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Invalid photo path.' }));
+        return;
+      }
+      const isRestore = pathname === '/api/curator/restore';
+      const fromPath = isRestore ? paths.trashPath : paths.mediaPath;
+      const toPath = isRestore ? paths.mediaPath : paths.trashPath;
+      if (!existsSync(fromPath)) {
+        res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Photo file not found.' }));
+        return;
+      }
+      moveFileSafe(fromPath, toPath);
+      cachedManifest = writeGalleryManifest(ROOT);
+      cachedAt = Date.now();
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ ok: true, src: body.src, action: isRestore ? 'restored' : 'deleted' }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: err.message || 'Curator operation failed.' }));
+    }
     return;
   }
 

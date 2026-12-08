@@ -10,6 +10,7 @@
 /2026 Sponsor Logos/
 
 # Generated local caches & tooling
+/.deleted-media/
 /.thumb-cache/
 /.hallmark/
 .DS_Store

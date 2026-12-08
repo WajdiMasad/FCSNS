@@ -22,7 +22,10 @@ const state = {
   slideshowTimer: null,
   autoplayVideo: false,
   soundEnabled: false,
-  activeVideoIndex: 0
+  activeVideoIndex: 0,
+  curating: false,
+  deleting: false,
+  deletedHistory: []
 };
 
 const els = {
@@ -36,12 +39,16 @@ const els = {
   albumFilters: document.getElementById('album-filters'),
   layoutToggle: document.getElementById('toggle-layout'),
   shuffleToggle: document.getElementById('toggle-shuffle'),
+  curatorBanner: document.getElementById('curator-banner'),
+  curatorStatus: document.getElementById('curator-status'),
+  curatorUndo: document.getElementById('curator-undo'),
   galleryStage: document.getElementById('gallery-stage'),
   lightbox: document.getElementById('lightbox'),
   lightboxStage: document.getElementById('lightbox-stage'),
   lightboxImg: document.getElementById('lightbox-img'),
   lightboxTitle: document.getElementById('lightbox-title'),
   lightboxCaption: document.getElementById('lightbox-caption'),
+  lightboxDelete: document.getElementById('lightbox-delete'),
   lightboxSlideshow: document.getElementById('lightbox-slideshow'),
   lightboxOriginal: document.getElementById('lightbox-original'),
   lightboxClose: document.getElementById('lightbox-close'),
@@ -222,11 +229,15 @@ function renderAlbumFilters(yearObj) {
 function createPhotoCard(photo, idx, total) {
   const item = document.createElement('figure');
   item.className = 'masonry-item is-entering';
+  item.dataset.photoSrc = photo.src;
 
   const openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'masonry-item__open';
-  openBtn.addEventListener('click', () => openLightbox(idx));
+  openBtn.addEventListener('click', () => {
+    const curIdx = state.filteredPhotos.indexOf(photo);
+    if (curIdx !== -1) openLightbox(curIdx);
+  });
 
   const img = document.createElement('img');
   img.src = `./${photo.src}?thumb=1`;
@@ -254,7 +265,20 @@ function createPhotoCard(photo, idx, total) {
   dl.setAttribute('aria-label', `Download ${photo.name}`);
   dl.textContent = 'Download';
 
-  item.append(openBtn, dl);
+  if (state.curating) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'masonry-item__del';
+    delBtn.setAttribute('aria-label', `Delete ${photo.name}`);
+    delBtn.textContent = 'Delete';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      curatorDeletePhoto(photo, item);
+    });
+    item.append(openBtn, delBtn, dl);
+  } else {
+    item.append(openBtn, dl);
+  }
 
   requestAnimationFrame(() => {
     item.classList.add('is-in');
@@ -715,7 +739,124 @@ function selectYear(year, scroll = false, autoplay = true) {
   }
 }
 
+function syncCuratorBanner() {
+  if (!els.curatorBanner) return;
+  const count = state.deletedHistory.length;
+  if (els.curatorUndo) els.curatorUndo.disabled = count === 0 || state.deleting;
+  if (els.curatorStatus) {
+    els.curatorStatus.textContent = count > 0
+      ? `Moved ${fmtNum(count)} photo${count === 1 ? '' : 's'} to .deleted-media/.`
+      : 'Click Delete on any photo card or press Delete in lightbox. Removed files move safely to .deleted-media/.';
+  }
+}
+
+async function detectCuratorMode() {
+  if (!els.galleryStage || state.curating) return;
+  const wantCurate = new URLSearchParams(window.location.search).get('curate') === '1';
+  if (!wantCurate) return;
+  try {
+    const res = await fetch('/api/curator-status', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data?.enabled) return;
+    state.curating = true;
+    if (els.curatorBanner) els.curatorBanner.hidden = false;
+    if (els.lightboxDelete) els.lightboxDelete.hidden = false;
+    syncCuratorBanner();
+  } catch {
+    // Static host — curator stays off
+  }
+}
+
+async function curatorDeletePhoto(photo, cardEl = null) {
+  if (!state.curating || !photo || state.deleting) return;
+  state.deleting = true;
+  if (els.lightboxDelete) els.lightboxDelete.disabled = true;
+  if (els.curatorUndo) els.curatorUndo.disabled = true;
+  try {
+    const res = await fetch('/api/curator/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ src: photo.src })
+    });
+    const out = await res.json();
+    if (!res.ok || !out?.ok) throw new Error(out?.error || 'Could not delete photo.');
+
+    const filteredIdx = state.filteredPhotos.indexOf(photo);
+    const wasRendered = filteredIdx !== -1 && filteredIdx < state.renderedCount;
+    if (filteredIdx !== -1) state.filteredPhotos.splice(filteredIdx, 1);
+    if (wasRendered && state.renderedCount > 0) state.renderedCount--;
+
+    const yearObj = state.manifest?.years?.find((y) => y.year === state.activeYear);
+    if (yearObj) {
+      const yIdx = yearObj.photos.indexOf(photo);
+      if (yIdx !== -1) yearObj.photos.splice(yIdx, 1);
+      yearObj.photoCount = yearObj.photos.length;
+      const alb = yearObj.albums?.find((a) => a.name === photo.album);
+      if (alb && alb.count > 0) alb.count--;
+      const tabCountEl = document.querySelector(`#tab-${yearObj.year} .year-tab__count`);
+      if (tabCountEl) tabCountEl.textContent = fmtNum(yearObj.photoCount);
+      if (els.activeMeta) els.activeMeta.textContent = `${yearObj.venue}, ${fmtNum(state.filteredPhotos.length)} photographs`;
+    }
+
+    const domCard = cardEl || [...(state.gridEl?.querySelectorAll('.masonry-item') || [])].find((n) => n.dataset.photoSrc === photo.src);
+    if (domCard) domCard.remove();
+    if (state.renderedCount < state.filteredPhotos.length) {
+      appendBatch(1);
+    } else {
+      updateLoadFooter();
+    }
+
+    state.deletedHistory.push({ photo, year: state.activeYear });
+    syncCuratorBanner();
+
+    if (els.lightbox?.open) {
+      stopSlideshow();
+      if (state.filteredPhotos.length === 0) {
+        els.lightbox.close();
+      } else {
+        const nextIdx = Math.min(Math.max(filteredIdx, 0), state.filteredPhotos.length - 1);
+        openLightbox(nextIdx);
+      }
+    }
+  } catch (err) {
+    if (els.curatorStatus) els.curatorStatus.textContent = err.message;
+  } finally {
+    state.deleting = false;
+    if (els.lightboxDelete) els.lightboxDelete.disabled = false;
+    syncCuratorBanner();
+  }
+}
+
+async function curatorUndoLast() {
+  if (!state.curating || state.deleting || state.deletedHistory.length === 0) return;
+  const last = state.deletedHistory.pop();
+  state.deleting = true;
+  if (els.curatorUndo) els.curatorUndo.disabled = true;
+  try {
+    const res = await fetch('/api/curator/restore', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ src: last.photo.src })
+    });
+    const out = await res.json();
+    if (!res.ok || !out?.ok) throw new Error(out?.error || 'Could not restore photo.');
+    state.activeYear = last.year;
+    await reloadGallery(true);
+    if (els.curatorStatus) {
+      els.curatorStatus.textContent = `Restored ${last.photo.name}.`;
+    }
+  } catch (err) {
+    state.deletedHistory.push(last);
+    if (els.curatorStatus) els.curatorStatus.textContent = err.message;
+  } finally {
+    state.deleting = false;
+    if (els.curatorUndo) els.curatorUndo.disabled = state.deletedHistory.length === 0;
+  }
+}
+
 async function reloadGallery(refresh = false) {
+  await detectCuratorMode();
   const data = await fetchManifest(refresh);
   state.manifest = data;
   if (!state.activeYear || !data.years.some((y) => y.year === state.activeYear)) {
@@ -833,6 +974,11 @@ function wireEvents() {
   });
 
   els.lightboxSlideshow?.addEventListener('click', toggleSlideshow);
+  els.lightboxDelete?.addEventListener('click', () => {
+    const cur = state.filteredPhotos[state.lightboxIndex];
+    if (cur) curatorDeletePhoto(cur);
+  });
+  els.curatorUndo?.addEventListener('click', curatorUndoLast);
   els.lightboxClose?.addEventListener('click', () => { stopSlideshow(); els.lightbox.close(); });
   els.lightbox?.addEventListener('close', stopSlideshow);
   els.lightboxPrev?.addEventListener('click', () => { stopSlideshow(); stepLightbox(-1); });
@@ -858,6 +1004,11 @@ function wireEvents() {
     if (!els.lightbox?.open) return;
     if (e.key === 'ArrowLeft') { stopSlideshow(); stepLightbox(-1); }
     if (e.key === 'ArrowRight') { stopSlideshow(); stepLightbox(1); }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && state.curating) {
+      e.preventDefault();
+      const cur = state.filteredPhotos[state.lightboxIndex];
+      if (cur) curatorDeletePhoto(cur);
+    }
   });
 }
 
