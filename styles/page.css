@@ -1408,7 +1408,6 @@ body.nav-open {
 }
 .sponsor-card__stage--navy {
   background: #14133B;
-  padding: var(--space-sm);
 }
 .sponsor-card__stage img {
   display: block;
